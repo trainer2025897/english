@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Grammar match offline - AHMED ABDALI - مدرسة الشيخ ابن بركة السليمي</title>
+<style>
+:root{--ink:#2b2d42;--bg:#ffe9b8;--bg2:#ffc6e0;--pop:#ff6fb1;--ok:#1fb86a;--bad:#ef476f;--sky:#d9f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2c2147;--bg2:#1f1b36}}
+:root[data-theme="dark"]{--bg:#2c2147;--bg2:#1f1b36}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{font-family:"Noto Serif","Droid Serif","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink)}
+.app{height:100%;max-width:480px;margin:0 auto;background:#fff;padding:6px 8px;border-inline:3px solid var(--ink)}
+.scr{display:none;height:100%;flex-direction:column;gap:5px}.scr.on{display:flex}
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+h1{margin:2px 0 0;text-align:center;font-size:clamp(19px,6.2vw,27px)}
+.sub{text-align:center;margin:0;font-size:13px}
+.modes{display:flex;gap:8px}.mo{flex:1;border:3px solid var(--ink);border-radius:16px;background:#fff;font-weight:800;font-size:clamp(12px,3.6vw,15px);padding:7px 4px;line-height:1.15}.mo small{display:block;font-weight:400;font-size:.8em}.mo.on{background:#ffe27a;box-shadow:0 3px 0 var(--ink)}
+#sets{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:6px}
+.sb{border:3px solid var(--ink);border-radius:18px;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1.2;padding:0}
+.sb b{font-size:clamp(20px,7vw,30px)}.sb.d{background:#c9f7de}.sb.p{background:#ffe27a}
+.sb:active,.btn:active,.o:active{transform:scale(.94)}
+.tot{text-align:center;font-weight:800;font-size:15px;margin:0}
+.top{display:flex;align-items:center;gap:6px}
+.tt{flex:1;min-width:0}.tt h2{margin:0;font-size:clamp(12px,3.8vw,17px);line-height:1.1}
+.btn{border:3px solid var(--ink);border-radius:20px;background:var(--pop);color:#fff;font-weight:800;font-size:15px;padding:3px 12px;box-shadow:0 3px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.score{width:44px;border:3px solid var(--ink);border-radius:9px;text-align:center;background:var(--sky);font-weight:800;line-height:1.05;overflow:hidden}
+.score div:first-child{height:21px;font-size:17px;border-bottom:3px solid var(--ink)}.score div:last-child{font-size:16px}
+.ins{margin:0;font-size:clamp(11px,3.2vw,14px);line-height:1.2}
+.ins i{display:inline-block;width:22px;height:13px;border:2px solid var(--ink);border-radius:50%;vertical-align:middle}
+#qs{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,1fr)}
+.q{display:flex;align-items:center;gap:5px;border-radius:12px;padding:0 4px}.q.ok{background:rgba(31,184,106,.2)}.q.bad{background:rgba(239,71,111,.15)}
+.n{font-weight:800;font-size:15px;flex:none;width:18px}
+.s{font-size:clamp(12.5px,3.8vw,16.5px);line-height:1.75;font-weight:700}.og{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 10px;padding:2px 6px;border-radius:14px;background:#eef3ff;vertical-align:middle}
+.o{display:inline-flex;align-items:center;gap:3px;background:none;border:0;padding:2px 4px;border-radius:10px;font:800 1em inherit;font-family:inherit;vertical-align:middle}
+.sl{margin:0 1px}
+.bb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:17px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;color:#fff;font:800 12px/1 inherit;font-style:normal}
+.o.s .bb{background:var(--ink);animation:pop .35s}
+.o.right .bb{background:var(--ok);border-color:var(--ok);animation:pop .5s}
+.o.wrong .bb{background:var(--bad);border-color:var(--bad);animation:shake .5s}
+.o.wrong b{text-decoration:line-through;color:var(--bad)}
+.o.reveal .bb{border-color:var(--ok);color:var(--ok);box-shadow:0 0 0 3px rgba(31,184,106,.35);animation:pulse 1s infinite}
+.o.reveal b,.o.right b{color:var(--ok)}
+.lock .o{pointer-events:none}
+.cl{font-weight:800;border-bottom:3px dotted currentColor;animation:bl 1s ease-in-out infinite}
+.k{color:#d6006f}.c-P{color:#1d6fe8}.c-F{color:#8a3ffc}.c-C{color:#e87a00}.c-S{color:#d62839}.c-R{color:#0f9d58}.c-Q{color:#008c9e}.c-G{color:#e0409b}.c-H{color:#8b5a2b}.c-M{color:#6b8e00}.c-D{color:#4a5d80}.hn{font-size:.6em;font-weight:700;margin-inline-start:3px;padding:0 4px;border:1.5px solid currentColor;border-radius:8px;vertical-align:middle;white-space:nowrap;animation:none}
+.em{font-size:1.4em;margin-inline-start:3px;vertical-align:middle;display:inline-block;animation:fl 2s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:1;text-shadow:0 0 9px currentColor}50%{opacity:.45;text-shadow:none}}
+@keyframes fl{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.cl{animation:none}}
+.lg{display:none;justify-content:space-around;gap:4px;font-weight:800;font-size:clamp(10px,3vw,12.5px);text-align:center;border:2px dashed var(--ink);border-radius:10px;padding:3px}
+.lg.on{display:flex}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,184,106,.12)}}
+.bar{min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;font-weight:700;font-size:13px}
+.bar .st{font-size:18px;letter-spacing:1px;line-height:1}.bar .m{font-size:15px;font-weight:800;width:100%;line-height:1.1}
+.bar .btn{font-size:14px;padding:2px 10px}
+.cf{position:fixed;top:-20px;font-size:20px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.ct{text-align:center;line-height:0;pointer-events:none}.ct img{width:100%;max-width:330px;height:auto;pointer-events:none;-webkit-user-drag:none}.cr{text-align:center;line-height:0;pointer-events:none;-webkit-user-drag:none}.cr img{height:15px;max-width:100%;pointer-events:none}#menu .cr img{height:19px}
+</style></head><body>
+<div class="app">
+<div class="scr on" id="menu"><h1>🎈 Grammar Match</h1><div class="cr"></div><div class="ct"></div>
+<p class="sub">Grade 5 • Semester 1 • Choose a section</p>
+<div id="sets"></div><p class="tot" id="tot"></p></div>
+<div class="scr" id="play">
+<div class="top"><button class="btn alt" id="home">⬅ Back</button><div class="tt"><h2 id="ttl"></h2><div class="cr"></div></div><div class="score"><div id="sc"></div><div>5</div></div></div>
+<p class="ins">For each item, shade in the bubble <i></i> next to the correct option.</p>
+<div id="qs"></div>
+<div class="bar" id="bar"></div>
+</div></div>
+<script>
+const Q=[["I am [[good]] ___ making pizza.", "G", "at", "to"], ["[[Ten years ago]], I ___ have a computer.", "P", "didn’t", "don’t"], ["That is the [[CD player|📦 thing]] ___ my brother wants.", "R", "which", "who"], ["___ [[much]] is the ball? It’s three rials.", "Q", "How", "Where"], ["My friend is ___ [[than]] me.", "C", "shorter", "shortest"], ["Raya is [[shorter]] ___ her sister.", "C", "than", "the"], ["Ahmed ___ the story [[last week]].", "P", "wrote", "writes"], ["I watched a [[film|📦 thing]] ___ was about the lion king.", "R", "which", "who"], ["Salim is good [[at]] ___ balls.", "G", "juggling", "juggle"], ["___ Maryam visit you [[yesterday]]?", "P", "Did", "Does"], ["[[He]] ___ got five brothers.", "D", "has", "have"], ["She [[will]] ___ you later.", "F", "call", "called"], ["My brother Sami is [[the]] ___ in the family.", "S", "tallest", "taller"], ["The [[phone|📦 thing]] ___ I bought yesterday is expensive.", "R", "which", "who"], ["[[Last summer]], I ___ Salalah with my family.", "P", "visited", "visit"], ["Arwa [[has]] ___ see the doctor because she is sick.", "H", "to", "in"], ["[[Two days ago]], Waleed ___ swimming in the sea.", "P", "went", "go"], ["They ___ do shopping [[tomorrow]].", "F", "will", "are"], ["That is the [[boy|🧍 person]] ___ took the ball.", "R", "who", "where"], ["My house is [[the]] ___ house here.", "S", "biggest", "big"], ["[[Yesterday]], I ___ an ice-cream with my brother.", "P", "ate", "eat"], ["___ [[much]] is that necklace?", "Q", "How", "What"], ["We ___ make a sandwich [[tomorrow]].", "F", "will", "are"], ["That is the [[book|📦 thing]] ___ I bought from the bookshop.", "R", "which", "who"], ["Hamed and Faisal are ___ [[than]] Tamim.", "C", "taller", "tall"], ["Zahra is ___ polite [[than]] Malak.", "C", "more", "most"], ["I ___ go to the party [[tomorrow]].", "F", "won’t", "am"], ["___ [[far]] is Earth from Moon?", "Q", "How", "What"], ["This is the [[shop|📍 place]] ___ I bought my new dress.", "R", "where", "who"], ["[[Last month]], my family ___ the National Museum.", "P", "visited", "visit"], ["Do you know ___ [[deep]] the river is?", "Q", "how", "what"], ["The [[boy|🧍 person]] ___ is playing football is my friend.", "R", "who", "which"], ["[[He]] ___ help his mother with the dishes.", "H", "has to", "have to"], ["Her cat is ___ [[than]] my cat.", "C", "smaller", "small"], ["Salim is [[terrible]] ___ running fast!", "G", "at", "to"], ["[[Last weekend]], they ___ in the park.", "P", "played", "play"], ["He ___ ride a bike [[last year]].", "M", "couldn’t", "can"], ["They ___ travel by train [[next month]].", "F", "won’t", "wouldn’t"], ["___ [[deep]] is the water in that tank?", "Q", "How", "Where"], ["This is the [[restaurant|📍 place]] ___ we eat dinner.", "R", "where", "which"], ["[[He]] ___ wake up early tomorrow.", "H", "doesn’t have to", "don’t have to"], ["My friend’s story is ___ [[than]] mine.", "C", "funnier", "funny"], ["Nada is [[great]] ___ acting.", "G", "at", "in"], ["[[Ten years ago]], they ___ to Spain.", "P", "traveled", "travel"], ["[[Yesterday]], I ___ swim well.", "M", "could", "can"], ["She ___ start her new job [[next week]].", "F", "will", "would"], ["___ [[deep]] is the hole in the ground?", "Q", "How", "When"], ["The [[book|📦 thing]] ___ I read last week was exciting.", "R", "which", "where"], ["[[He]] ___ eat vegetables.", "D", "doesn’t", "don’t"], ["He is ___ [[than]] his brother.", "C", "stronger", "strong"], ["I’m good [[at]] ___ cakes.", "G", "baking", "bake"], ["[[Last weekend]], we ___ to the beach.", "P", "went", "go"], ["We ___ find the keys [[yesterday]].", "M", "couldn’t", "can’t"], ["They ___ go camping [[next month]].", "F", "won’t", "wouldn’t"], ["I’m not sure ___ [[deep]] that pond is.", "Q", "how", "when"], ["I have a [[book|📦 thing]] ___ is very interesting.", "R", "which", "who"], ["[[They]] ___ go to school every day.", "H", "have to", "has to"], ["This is [[the]] ___ cake I have ever tasted.", "S", "most delicious", "more delicious"], ["Ali is great [[at]] ___ the guitar.", "G", "playing", "play"], ["[[Last month]], I ___ a letter.", "P", "wrote", "write"], ["She ___ cook when she was only [[ten years old]].", "M", "could", "can"], ["They ___ play football [[next week]].", "F", "will", "would"], ["___ [[deep]] is the water here?", "Q", "How", "When"], ["The [[doctor|🧍 person]] ___ helps me is very smart.", "R", "who", "which"], ["___ [[she]] live near the school?", "D", "Does", "Do"], ["My grandma is [[the]] ___ person in our family.", "S", "oldest", "older"], ["I’m not very [[good]] ___ cooking.", "G", "at", "to"], ["[[Two days ago]], she ___ a book.", "P", "read", "reads"], ["We ___ visit our grandparents [[last weekend]].", "M", "couldn’t", "can"], ["They ___ go to the beach [[next weekend]].", "F", "won’t", "wouldn’t"], ["Can you guess ___ [[deep]] the well goes?", "Q", "how", "who"], ["This is the [[park|📍 place]] ___ we play every day.", "R", "where", "who"], ["[[They]] ___ finish the homework today.", "H", "don’t have to", "doesn’t have to"], ["My brother is ___ [[than]] me.", "C", "taller", "tall"], ["Muna is terrible [[at]] ___ words!", "G", "spelling", "spell"], ["I have a shower ___ I [[go to school]].", "D", "before", "after"], ["When Arwa [[gets]] home, she ___ her homework.", "D", "does", "do"], ["[[When I was one]], I ___ walk but I couldn’t talk.", "M", "could", "can"], ["We’re in the [[shop|📍 place]] ___ my brother works.", "R", "where", "who"], ["___ [[deep]] is the Sea of Oman?", "Q", "How", "Where"], ["[[I]] ___ get some pocket money.", "H", "have to", "has to"], ["[[Ten years ago]], we ___ a phone in the house.", "P", "had", "have"], ["___ you have a phone [[ten years ago]]?", "P", "Did", "Do"], ["She’s [[the]] ___ person in our family!", "S", "shortest", "shorter"], ["My mum is ___ [[than]] me.", "C", "shorter", "shortest"]],SEC=[[43, 36, 62, 78, 25], [38, 51, 84, 81, 83], [49, 3, 6, 66, 47], [41, 40, 80, 18, 20], [50, 56, 58, 22, 44], [72, 12, 39, 69, 65], [75, 4, 74, 19, 7], [33, 45, 1, 17, 8], [46, 30, 32, 9, 76], [16, 77, 70, 64, 68], [28, 27, 15, 34, 53], [42, 82, 14, 35, 37], [29, 10, 67, 5, 71], [60, 59, 85, 13, 31], [26, 21, 48, 61, 57], [63, 79, 73, 54, 52], [2, 11, 24, 55, 23]];
+const DEF={P:"⏪ past",F:"🔜 future",C:"⚖️ compare",S:"🏆 the most",Q:"📏 how…?",G:"👍 + at",H:"📌 have to",M:"💪 could",D:"🔁 routine"},N=17,$=i=>document.getElementById(i),best=Array(N).fill(-1);
+let api=null,cur=0,easy=true,items=[],sel=[],done=false,ac;
+try{let w=window,n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n++<10)w=w.parent;api=(w&&w.API)||null}catch(e){api=null}
+try{if(!api&&window.opener&&window.opener.API)api=window.opener.API}catch(e){}
+const A=(m,...a)=>{try{return api?api[m](...a):""}catch(e){return""}};
+A("LMSInitialize","");
+let sd=A("LMSGetValue","cmi.suspend_data");if(!api){try{sd=localStorage.getItem("gm5s1")||""}catch(e){}}
+if(sd)sd.split(",").forEach((v,i)=>{if(i<N&&v!==""&&!isNaN(+v))best[i]=+v});
+if(A("LMSGetValue","cmi.core.lesson_status")=="not attempted")A("LMSSetValue","cmi.core.lesson_status","incomplete");
+const total=()=>best.reduce((a,b)=>a+Math.max(b,0),0);
+function save(){const t=total();A("LMSSetValue","cmi.core.score.raw",String(Math.round(t/(N*5)*100)));A("LMSSetValue","cmi.core.score.min","0");A("LMSSetValue","cmi.core.score.max","100");
+A("LMSSetValue","cmi.core.lesson_status",best.every(b=>b>=0)?"completed":"incomplete");A("LMSSetValue","cmi.suspend_data",best.join(","));A("LMSCommit","");
+if(!api){try{localStorage.setItem("gm5s1",best.join(","))}catch(e){}}}
+addEventListener("pagehide",()=>{save();A("LMSFinish","")});
+function snd(f,t=.12,ty="sine",d=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+d;o.type=ty;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.start(s);o.stop(s+t)}catch(e){}}
+function confetti(n){const E=["🎉","⭐","✨","🎈","💖","🌟","🍭"];for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cf";c.textContent=E[i%7];c.style.left=Math.random()*100+"vw";c.style.animationDuration=(2+Math.random()*2)+"s";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),4800)}}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function menu(){$("play").classList.remove("on");$("menu").classList.add("on");
+$("sets").innerHTML=best.map((b,i)=>`<button class="sb ${b==5?"p":b>=0?"d":""}" data-i="${i}"><b>${i+1}</b><span>${b<0?"⭐ play":b+" / 5"}</span></button>`).join("");
+$("tot").textContent="Total score: "+total()+" / "+N*5}
+$("sets").onclick=e=>{const b=e.target.closest(".sb");if(b)start(+b.dataset.i)};
+$("home").onclick=menu;
+function start(i){cur=i;sel=Array(5).fill(-1);done=false;
+items=shuf(SEC[i].slice()).map(id=>{const q=Q[id-1],o=shuf([q[2],q[3]]);return{q,opts:o,ans:o.indexOf(q[2])}});
+$("menu").classList.remove("on");$("play").classList.add("on");$("ttl").textContent="GRAMMAR "+String(i+1).padStart(2,"0")+" (Items 1 - 5)";$("sc").textContent="";
+$("qs").className="";$("qs").innerHTML=items.map((it,r)=>{let s=it.q[0].replace(/\[\[(.+?)(?:\|.+?)?\]\]/g,(m,w)=>`<span class="cl k">${w}</span>`);
+s=s.replace("___",'<span class="og">'+it.opts.map((w,c)=>`<button class="o" data-r="${r}" data-c="${c}" aria-label="${w}"><i class="bb"></i><b>${w}</b></button>`).join('<span class="sl">/</span>')+'</span>');
+return`<div class="q" id="q${r}"><span class="n">${r+1}.</span><div class="s">${s}</div></div>`}).join("");
+$("bar").innerHTML="Tap one option for each sentence 👆<br>Watch the blinking clue words! It checks itself after the 5th."}
+$("qs").onclick=e=>{const b=e.target.closest(".o");if(!b||done)return;const r=+b.dataset.r,c=+b.dataset.c;sel[r]=c;
+document.querySelectorAll("#q"+r+" .o").forEach((x,k)=>x.classList.toggle("s",k==c));snd(520+r*60,.1,"triangle");
+if(sel.every(x=>x>=0)){done=true;$("qs").classList.add("lock");$("bar").textContent="Checking… 🔍";setTimeout(check,650)}};
+function check(){let s=0;sel.forEach((c,r)=>{const ok=c==items[r].ans,os=document.querySelectorAll("#q"+r+" .o");
+setTimeout(()=>{os.forEach(o=>o.classList.remove("s"));
+if(ok){s++;os[c].classList.add("right");os[c].querySelector(".bb").textContent="✓";$("q"+r).classList.add("ok");snd(660,.12);snd(880,.16,"sine",.1)}
+else{os[c].classList.add("wrong");os[c].querySelector(".bb").textContent="✗";os[items[r].ans].classList.add("reveal");os[items[r].ans].querySelector(".bb").textContent="✓";$("q"+r).classList.add("bad");snd(200,.25,"sawtooth")}},r*420)});
+setTimeout(()=>{$("sc").textContent=s;$("sc").style.animation="pop .5s";best[cur]=Math.max(best[cur],s);save();
+$("bar").innerHTML=`<div class="m">${["Keep trying! 💪","Keep trying! 💪","Good try! 🙂","Nice work! 👍","Great job! 🎉","Perfect! You are a star! 🏆"][s]}</div><span class="st">${"⭐".repeat(s)+"☆".repeat(5-s)}</span><button class="btn alt" id="mn">⬅ Menu</button><button class="btn alt" id="ag">🔄</button><button class="btn" id="nx">Next ➡️</button>`;
+$("mn").onclick=menu;$("ag").onclick=()=>start(cur);$("nx").onclick=()=>cur<N-1?start(cur+1):menu();
+if(s>=4){confetti(s==5?60:30);[523,659,784,1046].forEach((f,i)=>snd(f,.2,"triangle",i*.12))}},5*420+250)}
+const CR="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjQiPjxnIGZpbGw9IiMyYjJkNDIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiPjx0ZXh0IHg9IjE1MCIgeT0iMTciIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJOb3RvIFNlcmlmLEdlb3JnaWEsc2VyaWYiPkFobWVkIEFiZGFsaTwvdGV4dD48dGV4dCB4PSIxNjAiIHk9IjE3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7CtzwvdGV4dD48dGV4dCB4PSIxNzAiIHk9IjE3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtZmFtaWx5PSJOb3RvIE5hc2toIEFyYWJpYyxHZWV6YSBQcm8sVGFob21hLFNlZ29lIFVJLHNlcmlmIj7Zhdiv2LHYs9ipINin2YTYtNmK2K4g2KfYqNmGINio2LHZg9ipINin2YTYs9mE2YrZhdmKPC90ZXh0PjwvZz48L3N2Zz4=",CH=131592004;
+const CT="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNDAiPjxnIGZpbGw9IiMyYjJkNDIiIGZvbnQtZmFtaWx5PSJOb3RvIE5hc2toIEFyYWJpYyxHZWV6YSBQcm8sVGFob21hLFNlZ29lIFVJLHNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIxODAiIHk9IjE2Ij7Zhdix2KfYrNi52Kkg2KXZhNmD2KrYsdmI2YbZitipINmI2YXYrdin2YPYp9ipINmF2LfYp9io2YLYqSDZhNiz2KTYp9mEPC90ZXh0Pjx0ZXh0IHg9IjE4MCIgeT0iMzUiPtin2YTZgtmI2KfYudivINmB2Yog2KfZhNin2YXYqtit2KfZhiDYp9mE2YbZh9in2KbZijwvdGV4dD48L2c+PC9zdmc+",CH2=1849306482;
+const hs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h};
+function lock(){if(document.getElementById("lk"))return;const d=document.createElement("div");d.id="lk";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#fff;color:#2b2d42;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 18px serif";d.textContent="This copy has been modified. Please use the original game by Ahmed Abdali.";document.body.appendChild(d)}
+function guard(){if(hs(CR)!==CH||hs(CT)!==CH2||!document.querySelector(".ct"))return lock();document.querySelectorAll(".ct").forEach(e=>{let i=e.firstChild;if(!i||i.tagName!="IMG"||i.src!==CT||e.childNodes.length!=1){e.textContent="";i=new Image();i.src=CT;i.alt="";e.appendChild(i)}});let ok=false;document.querySelectorAll(".cr").forEach(e=>{let i=e.firstChild;if(!i||i.tagName!="IMG"||i.src!==CR||e.childNodes.length!=1){e.textContent="";i=new Image();i.src=CR;i.alt="";e.appendChild(i)}
+if(!i.complete||!i.naturalWidth){ok=true;return}
+const r=i.getBoundingClientRect(),c=getComputedStyle(i),p=getComputedStyle(e);if(r.width>8&&r.height>6&&c.visibility!="hidden"&&+c.opacity>.6&&+p.opacity>.6&&p.visibility!="hidden")ok=true});if(!ok)lock()}
+new MutationObserver(guard).observe(document.body,{childList:true,subtree:true,attributes:true});setInterval(guard,1500);
+menu();guard();
+</script></body></html>
